@@ -1,50 +1,287 @@
-# Welcome to your Expo app 👋
+# One Leveling
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A gamified task management mobile application inspired by the "Solo Leveling" webtoon/anime. Transform your daily tasks into quests, earn experience points (XP), and level up as you complete your objectives.
 
-## Get started
+## 🎮 Features
 
-1. Install dependencies
+### Core Functionality
+- **Quest System**: Create, edit, and manage tasks as "quests" with customizable XP rewards
+- **Leveling System**: Earn XP from completed tasks and level up based on cumulative experience
+- **Recurring Quests**: Support for daily, weekly, or specific date-based recurring tasks
+- **Task Management**: 
+  - Priority levels (low, medium, high)
+  - Estimated duration tracking
+  - Due time reminders
+  - Scheduled dates
+- **Daily Goals**: Set and track daily XP and task completion targets
+- **Quest History**: Complete history of all completed quests with XP earned
+- **Progress Tracking**: Visual progress bars showing level progression and daily goal completion
 
+### User Experience
+- **Modern UI**: System-style interface with dark/light theme support
+- **Smooth Animations**: Powered by React Native Reanimated for fluid interactions
+- **Haptic Feedback**: Tactile feedback for better user interaction
+- **Cross-Platform**: Works on iOS, Android, and Web
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Expo](https://expo.dev) ~54.0.24
+- **Runtime**: React Native 0.81.5 with React 19.1.0
+- **Language**: TypeScript 5.9.2
+- **Navigation**: Expo Router 6.0.15 (file-based routing)
+- **State Management**: React Context API
+- **Storage**: AsyncStorage for local data persistence
+- **Animations**: React Native Reanimated 4.1.1
+- **UI Components**: Custom system components with theme support
+- **Date Handling**: date-fns 4.1.0
+- **Notifications**: React Native Toast Message
+
+## 📋 Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+- Expo CLI (optional, can use npx)
+- For iOS development: Xcode and CocoaPods
+- For Android development: Android Studio and Android SDK
+
+## 🚀 Getting Started
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd oneleveling
+   ```
+
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. Start the development server:
    ```bash
+   npm start
+   # or
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+### Running on Different Platforms
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **iOS Simulator**: 
+  ```bash
+   npm run ios
+   # or press 'i' in the Expo CLI
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Android Emulator**: 
+  ```bash
+   npm run android
+   # or press 'a' in the Expo CLI
+   ```
 
-## Get a fresh project
+- **Web Browser**: 
+  ```bash
+   npm run web
+   # or press 'w' in the Expo CLI
+   ```
 
-When you're ready, run:
+- **Physical Device**: 
+  - Install Expo Go app from App Store (iOS) or Play Store (Android)
+  - Scan the QR code displayed in the terminal or Expo DevTools
 
-```bash
-npm run reset-project
+## 📁 Project Structure
+
+```
+oneleveling/
+├── app/                    # Expo Router file-based routing
+│   ├── (tabs)/            # Tab navigation screens
+│   │   ├── index.tsx      # Home screen (quest list)
+│   │   └── settings.tsx   # Settings and profile
+│   ├── history.tsx        # Quest history screen
+│   ├── task.tsx          # Task creation/editing screen
+│   └── _layout.tsx       # Root layout
+├── components/            # Reusable UI components
+│   ├── ui/               # System UI components
+│   │   ├── SystemCard.tsx
+│   │   ├── SystemButton.tsx
+│   │   ├── SystemText.tsx
+│   │   └── SystemProgressBar.tsx
+│   └── ...
+├── contexts/             # React Context providers
+│   └── AppContext.tsx    # Main app state management
+├── hooks/                # Custom React hooks
+│   ├── use-color-scheme.ts
+│   └── use-theme-color.ts
+├── types/                # TypeScript type definitions
+│   └── index.ts
+├── utils/                # Utility functions
+│   └── storage.ts        # AsyncStorage operations
+├── constants/            # App constants and themes
+├── assets/               # Images, fonts, and other assets
+├── app.json              # Expo configuration
+├── eas.json              # EAS Build configuration
+└── package.json          # Dependencies and scripts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎯 Key Concepts
 
-## Learn more
+### Quest System
+Tasks are referred to as "quests" throughout the app. Each quest can:
+- Award XP upon completion
+- Have recurrence patterns (daily, weekly, or specific date)
+- Include priority levels and time estimates
+- Track completion history
 
-To learn more about developing your project with Expo, look at the following resources:
+### Leveling System
+- XP is earned by completing quests
+- Levels are calculated based on cumulative total XP
+- Progress bars show advancement toward the next level
+- Daily XP resets at midnight (local time)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Daily Goals
+- Set daily targets for XP and task completion
+- Track progress throughout the day
+- Visual indicators show goal completion status
 
-## Join the community
+## 🧪 Development
 
-Join our community of developers creating universal apps.
+### Available Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm start` - Start the Expo development server
+- `npm run android` - Run on Android emulator/device
+- `npm run ios` - Run on iOS simulator/device
+- `npm run web` - Run in web browser
+- `npm run lint` - Run ESLint to check code quality
+- `npm run reset-project` - Reset to blank project template
+
+### Code Style
+
+The project uses:
+- **ESLint** with Expo's recommended configuration
+- **TypeScript** with strict mode enabled
+- Consistent naming conventions (PascalCase for components, camelCase for functions)
+
+### Adding New Features
+
+1. Create components in `components/` directory
+2. Add types to `types/index.ts` if needed
+3. Update `contexts/AppContext.tsx` for new state management
+4. Add screens in `app/` directory following Expo Router conventions
+5. Update storage utilities in `utils/storage.ts` for persistence
+
+## 📦 Building for Production
+
+### Using EAS Build
+
+This project is configured for [EAS Build](https://docs.expo.dev/build/introduction/). Build profiles are defined in `eas.json`:
+
+- **Development**: Development client build
+- **Preview**: Internal distribution build (APK)
+- **Production**: Production build (App Bundle for Android)
+
+To build:
+
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Login to Expo
+eas login
+
+# Build for Android
+eas build --platform android --profile production
+
+# Build for iOS
+eas build --platform ios --profile production
+```
+
+### Local Builds
+
+For local builds, use Expo's build commands or eject to bare workflow (not recommended unless necessary).
+
+## 🔧 Configuration
+
+### App Configuration
+Edit `app.json` to customize:
+- App name, slug, and version
+- Bundle identifiers
+- Icons and splash screens
+- Permissions and plugins
+
+### EAS Configuration
+Edit `eas.json` to configure:
+- Build profiles
+- Environment variables
+- Build settings
+
+## 📱 Platform-Specific Notes
+
+### iOS
+- Requires Xcode for local development
+- Bundle identifier: `com.oneleveling.app`
+- Supports tablets
+
+### Android
+- Edge-to-edge display enabled
+- Package name: `com.oneleveling.app`
+- Predictive back gesture disabled
+
+### Web
+- Static output mode
+- Responsive design for various screen sizes
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Metro bundler cache issues**:
+   ```bash
+   npx expo start --clear
+   ```
+
+2. **Node modules issues**:
+   ```bash
+   rm -rf node_modules
+   npm install
+   ```
+
+3. **iOS build issues**:
+   ```bash
+   cd ios
+   pod install
+   cd ..
+   ```
+
+4. **Android build issues**:
+   - Ensure Android SDK is properly configured
+   - Check that JAVA_HOME is set correctly
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these guidelines:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is private. All rights reserved.
+
+## 🙏 Acknowledgments
+
+- Inspired by the "Solo Leveling" webtoon/anime series
+- Built with [Expo](https://expo.dev) and [React Native](https://reactnative.dev)
+- UI components inspired by system design patterns
+
+## 📞 Support
+
+For issues, questions, or suggestions, please open an issue on the repository.
+
+---
+
+**Version**: 1.0.0  
+**Last Updated**: 2024
