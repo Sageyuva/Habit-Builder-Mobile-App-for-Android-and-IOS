@@ -5,8 +5,9 @@
 
 import { Platform } from 'react-native';
 
+// Solo Leveling System Theme Colors
 const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorDark = '#00D9FF'; // Neon cyan (Solo Leveling system color)
 
 export const Colors = {
   light: {
@@ -16,14 +17,26 @@ export const Colors = {
     icon: '#687076',
     tabIconDefault: '#687076',
     tabIconSelected: tintColorLight,
+    xp: '#FFD700', // Gold
+    accent: '#39FF14', // Neon green
+    card: '#F5F5F5',
+    border: '#E0E0E0',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    text: '#E0E0E0', // Light gray text
+    background: '#000000', // Pure black (Solo Leveling style)
+    tint: tintColorDark, // Neon cyan
+    icon: '#6B7280',
+    tabIconDefault: '#6B7280',
     tabIconSelected: tintColorDark,
+    xp: '#FFD700', // Gold for XP
+    accent: '#00D9FF', // Neon cyan accent
+    systemBlue: '#00D9FF', // System blue
+    systemPurple: '#9D4EDD', // System purple
+    card: '#0A0A0A', // Very dark card
+    border: '#1A1A1A', // Dark border
+    borderGlow: '#00D9FF33', // Glowing border effect
+    progressBg: '#1A1A1A', // Progress bar background
   },
 };
 
